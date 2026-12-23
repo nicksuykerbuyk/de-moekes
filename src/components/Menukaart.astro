@@ -1,0 +1,20 @@
+---
+/** Kader in de stijl van de menukaarten van De Moekes (dubbele lijn). */
+import Ornament from './Ornament.astro';
+interface Props { titel: string; ondertitel?: string | null; opmerking?: string | null }
+const { titel, ondertitel, opmerking } = Astro.props;
+---
+<article class="kaart">
+  <h3>{titel}</h3>
+  {ondertitel && <p class="kaart__sub">{ondertitel}</p>}
+  <Ornament />
+  <div class="kaart__inhoud"><slot /></div>
+  {opmerking && <p class="kaart__opmerking">{opmerking}</p>}
+</article>
+<style>
+  .kaart { display: flex; flex-direction: column; gap: var(--space-s); height: 100%; padding: var(--space-l) var(--space-m); background: var(--color-bg); border: 4px double var(--color-sand-dark); border-radius: var(--radius-l); }
+  .kaart h3 { text-align: center; font-size: var(--text-xl); font-style: italic; color: var(--color-accent); }
+  .kaart__sub { text-align: center; font-style: italic; }
+  .kaart__inhoud { display: flex; flex-direction: column; flex: 1; gap: var(--space-m); }
+  .kaart__opmerking { text-align: center; font-style: italic; color: var(--color-text-muted); }
+</style>

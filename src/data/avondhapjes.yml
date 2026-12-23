@@ -1,0 +1,25 @@
+intro: Voor een receptie, avondfeest of huwelijksfeest
+groepen:
+  - naam: Frietjes & minisnacks
+    uitleg: Een lekker puntzakje friet met minisnacks en sausjes
+    regels:
+      - naam: Puntzakje friet met 3 minisnacks
+        prijs: € 6,50 p.p.
+      - naam: Puntzakje friet met 4 minisnacks
+        prijs: € 7,50 p.p.
+      - naam: Puntzakje friet met 5 minisnacks
+        prijs: € 8,50 p.p.
+  - naam: Broodjesbuffet
+    uitleg: Ronde en lange belegde sandwiches, 3 stuks per persoon. Een gevarieerd assortiment met kaas, ham, kip-curry, eiersalade, krabsalade en vleessalade.
+    regels:
+      - naam: Broodjesbuffet
+        prijs: € 7,50 p.p.
+      - naam: 'Extra: zalmwraps'
+        prijs: € 4,50 per stuk
+  - naam: Receptie & tapasplanken
+    regels:
+      - naam: Receptieplank
+        prijs: € 7,50 p.p.
+      - naam: Uitgebreide tapasplank
+        prijs: € 12,50 p.p.
+opmerking: Alle prijzen inclusief btw

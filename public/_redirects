@@ -1,5 +1,15 @@
-# Doorverwijzingen (301) van oude URL's naar nieuwe, vooral bij een overzet van WordPress.
-# Eén regel per URL: /oude-url /nieuwe-url 301
-# Voorbeelden:
-# /diensten/schilderwerken-binnen/ /schilderwerken/ 301
-# /contact-2/ /#contact 301
+# Oude WordPress-URL's van demoekes.be
+/home/ / 301
+/bestellen/ /contact/ 301
+/ontbijten/ /feestelijke-buffetten/ 301
+/privacyverklaring-eu/ /privacy/ 301
+/cookiebeleid-eu/ /privacy/ 301
+/imprint/ /wettelijke-vermeldingen/ 301
+/wp-content/uploads/2026/01/Verhuurcontract.pdf /documenten/verhuurcontract.pdf 301
+# Oud reglement, vervangen door de praktische afspraken
+/reglement/ /info-prijzen/#afspraken 301
+/404-2/ / 301
+/feed/ / 301
+/comments/feed/ / 301
+/wp-admin/* / 301
+/wp-login.php / 301

@@ -1,20 +1,52 @@
 ---
-/**
- * Homepage: wordt per klant volledig zelf gebouwd.
- * Dit is enkel een tijdelijke plaatshouder zodat de starter bouwt.
- */
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactBlock from '../components/sections/ContactBlock.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import bar from '../assets/bar.jpg';
+import gevel from '../assets/gevel.jpg';
+import buffetten from '../assets/kaart-buffetten.jpg';
+import lelie from '../assets/witte-lelie.jpg';
+
+const kaarten = [
+  { titel: 'Feestzaal', href: '/feestzaal-bij-de-moekes/', foto: gevel },
+  { titel: 'Feestelijke buffetten', href: '/feestelijke-buffetten/', foto: buffetten },
+  { titel: 'Koffietafels', href: '/koffietafels/', foto: lelie },
+];
 ---
 
+<!-- noindex weghalen bij de livegang -->
 <BaseLayout noindex>
+  <PageHero title="Welkom Bij De Moekes" image={bar} full>
+    <p>Kom je bij “Feestzaal Bij De Moekes” dan voelt het een beetje als thuiskomen.</p>
+    <p>Je huurt ons zaaltje privé. Vrij in keuze van traiteur, of je laat ons met liefde en plezier het buffet verzorgen (wij leveren niet op locatie). Onze hartverwarmende koffietafels bereiden we altijd zelf, met aandacht, warmte en de vertrouwde zorg van De Moekes.</p>
+    <p class="slogan">Zoals jij het wil 🌸</p>
+  </PageHero>
+
   <section class="section">
-    <div class="container container--narrow stack">
-      <p class="eyebrow">Billie Branding starter</p>
-      <h1>Hier komt de homepage</h1>
-      <p>Deze pagina wordt per klant op maat gebouwd.</p>
+    <div class="container">
+      <ul class="kaarten">
+        {kaarten.map((k) => (
+          <li>
+            <a href={k.href}>
+              <Picture src={k.foto} alt="" formats={['avif', 'webp']} widths={[360, 540, 720]} sizes="(min-width: 761px) 33vw, 92vw" />
+              <h2>{k.titel}</h2>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
-
-  <ContactBlock />
 </BaseLayout>
+
+<style>
+  .slogan { font-family: var(--font-heading); font-style: italic; font-size: var(--text-l); color: var(--color-accent); }
+  .kaarten { list-style: none; padding: 0; display: grid; gap: var(--space-m); }
+  .kaarten a { position: relative; isolation: isolate; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-l); color: var(--color-primary-contrast); text-decoration: none; box-shadow: var(--shadow-m); }
+  .kaarten :global(picture) { position: absolute; inset: 0; z-index: -2; }
+  .kaarten :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .kaarten a::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(0 0 0 / 0.45); transition: background-color 0.3s; }
+  .kaarten a:hover::after { background: rgb(0 0 0 / 0.3); }
+  .kaarten a:hover :global(img) { transform: scale(1.04); }
+  .kaarten h2 { text-align: center; padding: var(--space-s); text-shadow: 0 1px 6px rgb(0 0 0 / 0.5); }
+  @media (min-width: 761px) { .kaarten { grid-template-columns: repeat(3, 1fr); } .kaarten a { aspect-ratio: 1; } }
+</style>

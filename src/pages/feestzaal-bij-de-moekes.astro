@@ -1,0 +1,57 @@
+---
+/** Fotoalbums: src/data/fotos-feestzaal.yml (aan te passen via Pages CMS) */
+import { Picture } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import { galerij } from '../lib/fotos';
+import hero from '../assets/hero-bloemen.jpg';
+import gevel from '../assets/gevel.jpg';
+import bar from '../assets/bar.jpg';
+
+const { albums } = (await getEntry('fotosFeestzaal', 'fotos-feestzaal'))!.data;
+---
+
+<BaseLayout title="Feestzaal Bij De Moekes" description="Feestzaal Bij De Moekes in Essen: een gezellig zaaltje voor een feestelijk buffet, een koffietafel of een feestje in eigen beheer.">
+  <PageHero title="Feestzaal Bij De Moekes" image={hero} position="50% 25%" />
+
+  <section class="section">
+    <div class="container wie">
+      <div class="wie__fotos">
+        <Picture src={gevel} alt="Gevel en binnenplaats van feestzaal Bij De Moekes" formats={['avif', 'webp']} widths={[400, 600, 900, 1200]} sizes="(min-width: 861px) 45vw, 92vw" />
+        <Picture src={bar} alt="Bar van de feestzaal met bloemen en rotan lampen" formats={['avif', 'webp']} widths={[400, 600, 900, 1200]} sizes="(min-width: 861px) 45vw, 92vw" />
+      </div>
+      <div class="prose">
+        <h2>Wie zijn wij</h2>
+        <p>Wij zijn Tom en Wendy, een gezin met een groot hart voor gezelligheid, lekker eten en samen zijn.</p>
+        <p>Na jaren ervaring in verschillende takken van de horecasector komt er een droom uit, ons eigen zaaltje. Ook onze kinderen groeien mee in het verhaal van Bij De Moekes en helpen met trots waar ze kunnen.</p>
+        <p>Koffietafels en feestelijke buffetten verzorgen we met veel passie. Bij De Moekes is voor ons meer dan een zaak. Het is een plek waar mensen zich thuis voelen.</p>
+        <p>Of het nu gaat om een feestelijk buffet, een koffietafel of een gezellig feestje in eigen beheer: iedereen is welkom Bij De Moekes.</p>
+        <p><a class="btn btn--primary" href="/info-prijzen/">Bekijk info &amp; prijzen</a></p>
+      </div>
+    </div>
+  </section>
+
+  {albums && albums.length > 0 && (
+    <section class="section section--alt">
+      <div class="container albums">
+        {albums.map((a) => (
+          <div class="stack">
+            <div><h2>{a.titel}</h2>{a.tekst && <p>{a.tekst}</p>}</div>
+            <Gallery images={galerij(a.fotos)} />
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .wie { display: grid; gap: var(--space-l); }
+  .wie .prose > :first-child { margin-top: 0; }
+  .wie__fotos { display: grid; gap: var(--space-m); }
+  .wie__fotos :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-l); }
+  .albums { display: grid; gap: var(--space-xl); }
+  @media (min-width: 861px) { .wie { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--space-xl); } }
+</style>

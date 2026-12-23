@@ -1,0 +1,20 @@
+---
+/** Regels met een naam links en een prijs rechts. */
+interface Props { regels: { naam: string; prijs?: string | null; uitleg?: string | null }[] }
+const { regels } = Astro.props;
+---
+<ul class="prijslijst">
+  {regels.map((r) => (
+    <li>
+      <span class="prijslijst__naam">{r.naam}{r.uitleg && <small>{r.uitleg}</small>}</span>
+      {r.prijs && <span class="prijslijst__prijs">{r.prijs}</span>}
+    </li>
+  ))}
+</ul>
+<style>
+  .prijslijst { list-style: none; padding: 0; }
+  .prijslijst li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-m); padding-block: 0.45em; border-bottom: 1px solid var(--color-border); }
+  .prijslijst li:last-child { border-bottom: 0; }
+  .prijslijst small { display: block; font-size: var(--text-s); color: var(--color-text-muted); }
+  .prijslijst__prijs { font-weight: 700; white-space: nowrap; }
+</style>

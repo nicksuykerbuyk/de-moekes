@@ -1,0 +1,102 @@
+---
+/** Alles hier komt uit src/data/ en is aan te passen via Pages CMS, behalve de bovenste tekst. */
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import Menukaart from '../components/Menukaart.astro';
+import PrijsKaart from '../components/PrijsKaart.astro';
+import { alineas } from '../lib/alineas';
+import { galerij } from '../lib/fotos';
+import hero from '../assets/hero-bloemen.jpg';
+
+const { buffetten } = (await getEntry('buffetten', 'buffetten'))!.data;
+const info = (await getEntry('buffetInfo', 'buffet-info'))!.data;
+const { fotos } = (await getEntry('fotosBuffetten', 'fotos-buffetten'))!.data;
+---
+
+<BaseLayout title="Feestelijke buffetten" description="Feestelijke buffetten in Essen: ontbijtbuffet, feestbuffet, warm buffet, brunch, avondhapjes en dessertbuffet Bij De Moekes. Bekijk de prijzen.">
+  <PageHero title="Feestelijke buffetten" image={hero} position="50% 25%">
+    <h2>Samen aan tafel, samen genieten</h2>
+    <p>Met veel liefde en plezier verzorgen wij uw buffet. Bij aankomst ontvangen wij jou en je gasten persoonlijk. Wij zorgen voor het klaarzetten van tafels, servies en een heerlijk buffet. De afwas en het afruimen worden eveneens door ons gedaan. Dit zit allemaal inbegrepen in de prijs van het buffet.</p>
+    <p>Je bepaalt zelf hoe je je feest wil beleven. Je kunt kiezen voor zelfservice of bediening.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container info">
+      <div class="prose">
+        <h2>Groepsbuffetten op reservatie</h2>
+        {alineas(info.groepsbuffetten).map((a) => <p>{a}</p>)}
+      </div>
+      <div class="prose">
+        <h2>Langer samen zijn?</h2>
+        {alineas(info.privefeest).map((a) => <p>{a}</p>)}
+        <p><a href="/info-prijzen/">Bekijk info &amp; prijzen van de zaal</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="buffetten">
+    <div class="container stack">
+      <h2 class="midden">Onze buffetten</h2>
+      <p class="midden">Alle prijzen zijn per persoon, inclusief btw.</p>
+      <div class="kaarten">
+        {buffetten.map((b) => (
+          <Menukaart titel={b.naam} opmerking={b.opmerking}>
+            {b.onderdelen?.map((o) => (
+              <div>
+                {o.titel && <h4>{o.titel}</h4>}
+                <ul class="gerechten">{o.gerechten.map((g) => <li>{g}</li>)}</ul>
+              </div>
+            ))}
+            <div class="prijzen">
+              {b.prijzen.map((p) => (
+                <div class="prijs">
+                  {p.naam && <p class="prijs__naam">{p.naam}</p>}
+                  {p.uitleg && <p>{p.uitleg}</p>}
+                  <p class="prijs__bedrag">{p.prijs}</p>
+                  {p.kinderprijs && <p><em>{p.kinderprijs}</em></p>}
+                </div>
+              ))}
+            </div>
+          </Menukaart>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {fotos && fotos.length > 0 && (
+    <section class="section"><div class="container"><h2 class="sr-only">Foto's van onze buffetten</h2><Gallery images={galerij(fotos)} /></div></section>
+  )}
+
+  <section class="section section--alt" id="hapjes-en-dranken">
+    <div class="container stack">
+      <h2 class="midden">Avondhapjes en dranken</h2>
+      <div class="lijsten">
+        <PrijsKaart naam="avondhapjes" titel="Avondhapjes" />
+        <PrijsKaart naam="drankenkaart-groep" titel="Drankenkaart" />
+        <PrijsKaart naam="drankenkaart-prive" titel="Drankenkaart" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .midden { text-align: center; }
+  .info { display: grid; gap: var(--space-l); }
+  .info .prose > :first-child { margin-top: 0; }
+  .kaarten, .lijsten { display: grid; gap: var(--space-m); }
+  /* Kaart zonder gerechten (bv. het dessertbuffet) niet uitrekken */
+  .kaarten > :global(.kaart:not(:has(h4, .gerechten))) { height: auto; align-self: start; }
+  h4 { text-align: center; font-size: var(--text-l); font-style: italic; margin-bottom: var(--space-xs); }
+  .gerechten { width: fit-content; margin-inline: auto; padding-left: 1.2em; }
+  .gerechten li::marker { color: var(--color-accent); }
+  .prijzen { display: grid; gap: var(--space-s); margin-top: auto; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+  .prijs { display: flex; flex-direction: column; text-align: center; font-size: var(--text-s); }
+  .prijs:not(:only-child) { padding: var(--space-s); border: 1px solid var(--color-sand-dark); border-radius: var(--radius-m); }
+  .prijs__naam { font-family: var(--font-heading); font-size: var(--text-m); font-weight: 600; }
+  .prijs__bedrag { margin-top: auto; font-family: var(--font-heading); font-size: var(--text-l); font-weight: 700; font-variant-numeric: lining-nums; white-space: nowrap; color: var(--color-accent); }
+  .prijs:not(:only-child) .prijs__bedrag { font-size: var(--text-m); }
+  @media (min-width: 761px) { .info { grid-template-columns: 1fr 1fr; gap: var(--space-xl); } .kaarten { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .lijsten { grid-template-columns: repeat(3, 1fr); align-items: start; } }
+</style>

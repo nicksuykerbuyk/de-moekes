@@ -1,0 +1,37 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import { site } from '../site.config';
+import hero from '../assets/hero-bloemen.jpg';
+import wendy from '../assets/wendy.jpg';
+
+const { contact } = site;
+---
+
+<BaseLayout title="Contact" description="Zaal Bij De Moekes in Essen huren? Mail of bel Wendy met de datum, het type feest en het aantal personen.">
+  <PageHero title="Contact opnemen" image={hero} position="50% 25%" />
+  <section class="section">
+    <div class="container contact">
+      <div class="prose">
+        <h2>Bij De Moekes</h2>
+        <p>Wenst u de zaal Bij De Moekes te huren?<br />Stuur me gerust een mailtje met de datum, het type feest en het aantal personen.</p>
+        <p class="knoppen">
+          <a class="btn btn--primary" href={`mailto:${contact.email}`}>{contact.email}</a>
+          <a class="btn btn--outline" href={contact.phoneHref}>{contact.phone}</a>
+        </p>
+        <p>Feestzaal Bij De Moekes<br />{contact.address.street}<br />{contact.address.postalCode} {contact.address.city}</p>
+        <p>{contact.person}</p>
+      </div>
+      <Picture src={wendy} alt="Wendy Koevoets met een glas aan de bar van de feestzaal" formats={['avif', 'webp']} widths={[400, 600, 810]} sizes="(min-width: 861px) 440px, 92vw" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose > :first-child { margin-top: 0; }
+  .contact { display: grid; gap: var(--space-l); }
+  .contact :global(img) { width: 100%; max-width: 440px; margin-inline: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 60%; border-radius: var(--radius-l); }
+  .knoppen { display: flex; flex-wrap: wrap; gap: var(--space-s); }
+  @media (min-width: 861px) { .contact { grid-template-columns: 1fr 1fr; align-items: center; } }
+</style>

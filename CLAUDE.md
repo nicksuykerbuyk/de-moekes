@@ -1,6 +1,8 @@
 # Instructies voor Claude
 
-Dit is de Astro-starter van Billie Branding (of een klantsite die ervan afgeleid is). Lees eerst `README.md`.
+Dit is demoekes.be (De Moekes, Essen), gebouwd op de Astro-starter van Billie Branding. Lees eerst `README.md`.
+
+**Pages CMS:** Wendy past prijzen, menu's, afspraken, foto's en het verhuurcontract zelf aan. Die inhoud staat in `src/data/*.yml`, de velden in `.pages.yml` en de controle in `src/content.config.ts`: wijzig die drie altijd samen, want een veld dat niet in `.pages.yml` staat, verdwijnt zodra Wendy opslaat. Haal altijd eerst de laatste versie van `main` op, want zij schrijft er rechtstreeks naar.
 
 ## Uitgangspunten
 
@@ -19,9 +21,7 @@ Dit is de Astro-starter van Billie Branding (of een klantsite die ervan afgeleid
 
 ## Techniek
 
-- Astro (static) + `@astrojs/cloudflare`. Alle pagina's worden vooraf gebouwd; alleen `src/pages/api/contact.ts` draait als Worker (`prerender = false`).
-- Mail via `src/lib/mail.ts`: `smtp` (mailbox van de klant, worker-mailer) of `brevo`, gekozen in `site.form.provider`.
-- Secrets (`TURNSTILE_SECRET_KEY`, `SMTP_PASSWORD` of `BREVO_API_KEY`) staan als Secret in Cloudflare, nooit in de repo.
+- Astro (static) + `@astrojs/cloudflare`. Alle pagina's worden vooraf gebouwd. Er is geen contactformulier (mail zit bij Microsoft 365, niet in ons beheer).
 - Publiceren gebeurt via de Cloudflare Worker die aan de repo gekoppeld is: elke push naar `main` gaat live, andere branches krijgen een previewlink.
 - Controleer na wijzigingen altijd met `npm run check` en `npm run build`.
 

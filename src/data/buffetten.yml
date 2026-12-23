@@ -1,0 +1,112 @@
+buffetten:
+  - naam: Uitgebreid ontbijtbuffet
+    onderdelen:
+      - gerechten:
+          - Assortiment van heerlijke broodjes
+          - Croissantjes en koffiekoekjes
+          - Ruime keuze aan hartig en zoet beleg
+          - Huisbereide salades
+          - Selectie kazen
+          - Griekse yoghurt met vers fruit
+          - Spek met roerei
+    prijzen:
+      - prijs: € 29,50 p.p.
+        kinderprijs: 'Kinderen 3 t/m 10 jaar: € 17'
+    opmerking: Koffie, thee & fruitsap inbegrepen
+  - naam: Feestbuffet
+    onderdelen:
+      - gerechten:
+          - Ham met meloen
+          - Gevulde eitjes
+          - Gerookte zalm
+          - Witte koolsalade met appeltjes
+          - Perzik met tonijn
+          - Tomaat-mozzarella
+          - Komkommer-tomatensalsa
+          - Pasta / koude aardappelen
+          - Wortelen
+          - Frikandellen met appelmoes
+          - Gebakken kippenhaasjes
+          - Molenaarsbrood, boter en cocktailsaus
+    prijzen:
+      - prijs: € 29,50 p.p.
+        kinderprijs: 'Kinderen 3 t/m 10 jaar: € 17'
+    opmerking: Alles in buffetvorm
+  - naam: Warm buffet
+    onderdelen:
+      - gerechten:
+          - Soepje
+          - Kroketjes
+          - Groentjes
+      - titel: Twee gerechten naar keuze
+        gerechten:
+          - Gebraad
+          - Kipfilet in witte druivensaus
+          - Varkenshaasje in champignonsaus
+          - Tongrolletjes
+          - Scampi's in roomsaus
+    prijzen:
+      - naam: Met ijsjesbuffet
+        uitleg: IJsjesbuffet met fruit en slagroomsoesjes
+        prijs: € 39,50 p.p.
+        kinderprijs: 'Kinderen 3 t/m 10 jaar: € 27'
+      - naam: Met luxe dessertbuffet
+        uitleg: Inclusief koffie en thee
+        prijs: € 49,50 p.p.
+        kinderprijs: 'Kinderen 3 t/m 10 jaar: € 33'
+    opmerking: U kiest vooraf twee gerechten voor het hele gezelschap.
+  - naam: Brunch
+    onderdelen:
+      - titel: Koud
+        gerechten:
+          - Assortiment brood
+          - Koffiekoekjes
+          - Hartig en zoet beleg
+          - Huisbereide salades
+          - Selectie kazen
+          - Gerookte zalm
+          - Yoghurt met fruit
+      - titel: Warm
+        gerechten:
+          - Soepje
+          - Roerei met spek
+          - Frikandellen met appelmoes
+    prijzen:
+      - naam: Met ijsjesbuffet
+        uitleg: IJsjesbuffet met fruit en slagroomsoesjes
+        prijs: € 39,50 p.p.
+        kinderprijs: 'Kinderen 3 t/m 10 jaar: € 27'
+      - naam: Met luxe dessertbuffet
+        uitleg: Inclusief koffie en thee
+        prijs: € 49,50 p.p.
+        kinderprijs: 'Kinderen 3 t/m 10 jaar: € 33'
+  - naam: Warm & koud buffet
+    onderdelen:
+      - titel: Koud buffet
+        gerechten:
+          - Tomaat crevette
+          - Gandaham met meloen
+          - Hamrolletjes met asperges
+          - Gevulde eitjes
+          - Assortiment gerookte vis
+          - Koude groentjes
+          - Stokbrood en boter
+      - titel: 'Warm buffet: twee gerechten naar keuze'
+        gerechten:
+          - Tongrolletjes
+          - Scampi's in roomsaus
+          - Kipfilet in witte druivensaus
+          - Gebraad
+          - Varkenshaasje in champignonsaus
+    prijzen:
+      - naam: Zonder dessert
+        prijs: € 45,00 p.p.
+      - naam: Met ijsjesbuffet
+        prijs: € 52,00 p.p.
+      - naam: Met luxe dessertbuffet
+        prijs: € 59,00 p.p.
+    opmerking: Geserveerd met warme groentjes en aardappelkroketten.
+  - naam: Luxe dessertbuffet
+    prijzen:
+      - prijs: € 12,50 p.p.
+    opmerking: Inclusief koffie & thee

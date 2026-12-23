@@ -1,0 +1,520 @@
+# Pages CMS: wat Wendy zelf kan aanpassen op demoekes.be.
+# Prijzen, menu's, drankenkaarten, afspraken, foto's en het verhuurcontract. Al de rest blijft in de code (Billie Branding).
+# De velden horen bij src/data/*.yml en de schema's in src/content.config.ts: wijzig ze altijd samen.
+# Opslaan = commit op main = na enkele minuten live.
+
+media:
+  - name: fotos
+    label: Alle foto's
+    input: src/assets/fotos
+    output: /src/assets/fotos
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+    rename: safe
+    maxsize: 15MB
+  - name: documenten
+    label: Pdf-bestanden
+    input: public/documenten
+    output: /documenten
+    extensions:
+      - pdf
+    rename: safe
+    maxsize: 10MB
+content:
+  - name: prijzen
+    label: Prijzen en menu's
+    type: group
+    items:
+      - name: zaalhuur
+        label: Zaal huren (Info & prijzen)
+        type: file
+        path: src/data/zaalhuur.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: tarieven
+            label: Tarieven
+            description: Klik op een regel om ze te openen. Sleep om de volgorde te veranderen.
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: '{naam}: {prijs}'
+            fields:
+              - name: naam
+                label: Omschrijving
+                type: string
+                required: true
+              - name: prijs
+                label: Prijs
+                description: Bijvoorbeeld "€30 per uur".
+                type: string
+                required: true
+              - name: uitleg
+                label: Uitleg in het klein
+                description: Mag leeg blijven.
+                type: string
+          - name: opmerking
+            label: Zin onder de tarieven
+            description: Mag leeg blijven.
+            type: text
+          - name: avondformule
+            label: Avondformule
+            type: object
+            fields:
+              - name: prijs
+                label: Prijs
+                type: string
+                required: true
+              - name: tekst
+                label: Tekst
+                description: Laat een lege regel tussen twee alinea's.
+                type: text
+                required: true
+          - name: afspraken
+            label: Praktische afspraken
+            description: Eén afspraak per blokje. Sleep om de volgorde te veranderen.
+            type: text
+            list:
+              min: 1
+          - name: waarborg
+            label: Waarborg
+            type: object
+            fields:
+              - name: prijs
+                label: Bedrag
+                type: string
+                required: true
+              - name: tekst
+                label: Tekst
+                description: Laat een lege regel tussen twee alinea's.
+                type: text
+                required: true
+              - name: rekeningnummer
+                label: Rekeningnummer
+                type: string
+                required: true
+          - name: verhuurcontract
+            label: Verhuurcontract (pdf)
+            description: Laad hier het nieuwste contract op. Leeg = de knop verdwijnt van de site.
+            type: file
+            options:
+              media: documenten
+      - name: buffetten
+        label: Buffetten
+        type: file
+        path: src/data/buffetten.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: buffetten
+            label: Buffetten
+            description: Klik op een regel om ze te openen. Sleep om de volgorde te veranderen.
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: '{naam}'
+            fields:
+              - name: naam
+                label: Naam van het buffet
+                type: string
+                required: true
+              - name: onderdelen
+                label: Gerechten
+                description: Meestal is één blok genoeg. Voeg een tweede blok toe voor bijvoorbeeld Koud en Warm.
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{titel}'
+                fields:
+                  - name: titel
+                    label: Tussentitel
+                    description: Bijvoorbeeld "Koud" of "Twee gerechten naar keuze". Mag leeg blijven.
+                    type: string
+                  - name: gerechten
+                    label: Gerechten
+                    description: Eén gerecht per regel.
+                    type: string
+                    list:
+                      min: 1
+              - name: prijzen
+                label: Prijzen
+                description: Klik op een regel om ze te openen. Sleep om de volgorde te veranderen.
+                type: object
+                list:
+                  min: 1
+                  collapsible:
+                    collapsed: true
+                    summary: '{naam} {prijs}'
+                fields:
+                  - name: naam
+                    label: Naam van de formule
+                    description: Bijvoorbeeld "Met ijsjesbuffet". Mag leeg blijven als er maar één prijs is.
+                    type: string
+                  - name: uitleg
+                    label: Uitleg
+                    description: Mag leeg blijven.
+                    type: string
+                  - name: prijs
+                    label: Prijs
+                    description: Bijvoorbeeld "€ 29,50 p.p.".
+                    type: string
+                    required: true
+                  - name: kinderprijs
+                    label: Prijs voor kinderen
+                    description: 'Bijvoorbeeld "Kinderen 3 t/m 10 jaar: € 17". Mag leeg blijven.'
+                    type: string
+              - name: opmerking
+                label: Zin onderaan
+                description: Mag leeg blijven.
+                type: string
+      - name: avondhapjes
+        label: Avondhapjes
+        type: file
+        path: src/data/avondhapjes.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: intro
+            label: Zin onder de titel
+            description: Mag leeg blijven.
+            type: string
+          - name: groepen
+            label: Groepen
+            description: Klik op een regel om ze te openen. Sleep om de volgorde te veranderen.
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: '{naam}'
+            fields:
+              - name: naam
+                label: Naam van de groep
+                description: Bijvoorbeeld "Bieren".
+                type: string
+                required: true
+              - name: uitleg
+                label: Uitleg onder de naam
+                description: Mag leeg blijven.
+                type: text
+              - name: regels
+                label: Prijzen
+                description: Klik op een regel om ze te openen. Sleep om de volgorde te veranderen.
+                type: object
+                list:
+                  min: 1
+                  collapsible:
+                    collapsed: true
+                    summary: '{naam}: {prijs}'
+                fields:
+                  - name: naam
+                    label: Naam
+                    type: string
+                    required: true
+                  - name: prijs
+                    label: Prijs
+                    description: Bijvoorbeeld "€ 2,50".
+                    type: string
+                    required: true
+                  - name: uitleg
+                    label: Uitleg in het klein
+                    description: Mag leeg blijven.
+                    type: string
+          - name: opmerking
+            label: Zin onderaan
+            description: Mag leeg blijven.
+            type: string
+      - name: drankenkaart-groep
+        label: Drankenkaart groepsbuffet
+        type: file
+        path: src/data/drankenkaart-groep.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: titel
+            label: Zin onder de titel
+            type: string
+            required: true
+          - name: groepen
+            label: Groepen
+            description: Klik op een regel om ze te openen. Sleep om de volgorde te veranderen.
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: '{naam}'
+            fields:
+              - name: naam
+                label: Naam van de groep
+                description: Bijvoorbeeld "Bieren".
+                type: string
+                required: true
+              - name: uitleg
+                label: Uitleg onder de naam
+                description: Mag leeg blijven.
+                type: text
+              - name: regels
+                label: Prijzen
+                description: Klik op een regel om ze te openen. Sleep om de volgorde te veranderen.
+                type: object
+                list:
+                  min: 1
+                  collapsible:
+                    collapsed: true
+                    summary: '{naam}: {prijs}'
+                fields:
+                  - name: naam
+                    label: Naam
+                    type: string
+                    required: true
+                  - name: prijs
+                    label: Prijs
+                    description: Bijvoorbeeld "€ 2,50".
+                    type: string
+                    required: true
+                  - name: uitleg
+                    label: Uitleg in het klein
+                    description: Mag leeg blijven.
+                    type: string
+          - name: opmerking
+            label: Zin onderaan
+            description: Mag leeg blijven.
+            type: string
+      - name: drankenkaart-prive
+        label: Drankenkaart privézaalhuur
+        type: file
+        path: src/data/drankenkaart-prive.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: titel
+            label: Zin onder de titel
+            type: string
+            required: true
+          - name: groepen
+            label: Groepen
+            description: Klik op een regel om ze te openen. Sleep om de volgorde te veranderen.
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: '{naam}'
+            fields:
+              - name: naam
+                label: Naam van de groep
+                description: Bijvoorbeeld "Bieren".
+                type: string
+                required: true
+              - name: uitleg
+                label: Uitleg onder de naam
+                description: Mag leeg blijven.
+                type: text
+              - name: regels
+                label: Prijzen
+                description: Klik op een regel om ze te openen. Sleep om de volgorde te veranderen.
+                type: object
+                list:
+                  min: 1
+                  collapsible:
+                    collapsed: true
+                    summary: '{naam}: {prijs}'
+                fields:
+                  - name: naam
+                    label: Naam
+                    type: string
+                    required: true
+                  - name: prijs
+                    label: Prijs
+                    description: Bijvoorbeeld "€ 2,50".
+                    type: string
+                    required: true
+                  - name: uitleg
+                    label: Uitleg in het klein
+                    description: Mag leeg blijven.
+                    type: string
+          - name: opmerking
+            label: Zin onderaan
+            description: Mag leeg blijven.
+            type: string
+      - name: koffietafels
+        label: Koffietafels
+        type: file
+        path: src/data/koffietafels.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: formules
+            label: Koffietafels
+            description: Klik op een regel om ze te openen. Sleep om de volgorde te veranderen.
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: '{naam}: {prijs}'
+            fields:
+              - name: naam
+                label: Naam
+                type: string
+                required: true
+              - name: prijs
+                label: Prijs
+                description: Bijvoorbeeld "€24,50 p.p.".
+                type: string
+                required: true
+              - name: inhoud
+                label: Wat zit erin
+                description: Eén onderdeel per regel.
+                type: string
+                list:
+                  min: 1
+              - name: saladetitel
+                label: Titel boven de salades
+                description: Bijvoorbeeld "Keuze uit 2 huisgemaakte salades".
+                type: string
+              - name: salades
+                label: Salades
+                description: Eén salade per regel.
+                type: string
+                list: true
+          - name: extras
+            label: Extra's
+            description: Klik op een regel om ze te openen. Sleep om de volgorde te veranderen.
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: '{naam}: {prijs}'
+            fields:
+              - name: naam
+                label: Naam
+                type: string
+                required: true
+              - name: prijs
+                label: Prijs
+                description: Bijvoorbeeld "€1,00 p.p.". Mag leeg blijven.
+                type: string
+          - name: voorwaarden
+            label: Informatie en voorwaarden
+            description: Eén zin of alinea per blokje.
+            type: text
+            list:
+              min: 1
+          - name: afscheidsdienst
+            label: Prijs afscheidsdienst
+            type: string
+            required: true
+  - name: teksten-en-fotos
+    label: Teksten en foto's
+    type: group
+    items:
+      - name: buffet-info
+        label: Uitleg groepsbuffetten
+        type: file
+        path: src/data/buffet-info.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: groepsbuffetten
+            label: Groepsbuffetten op reservatie
+            description: Laat een lege regel tussen twee alinea's.
+            type: text
+            required: true
+          - name: privefeest
+            label: Langer samen zijn?
+            description: Laat een lege regel tussen twee alinea's.
+            type: text
+            required: true
+      - name: fotos-feestzaal
+        label: Foto's feestzaal
+        type: file
+        path: src/data/fotos-feestzaal.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: albums
+            label: Albums
+            description: Eén album per thema of feest. Verwijder een album als het voorbij is.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{titel}'
+            fields:
+              - name: titel
+                label: Titel
+                description: Bijvoorbeeld "Halloween" of "Kerst".
+                type: string
+                required: true
+              - name: tekst
+                label: Zin onder de titel
+                description: Mag leeg blijven.
+                type: string
+              - name: fotos
+                label: Foto's
+                description: Klik op een regel om ze te openen. Sleep om de volgorde te veranderen.
+                type: object
+                list:
+                  min: 1
+                  collapsible:
+                    collapsed: true
+                    summary: '{omschrijving}'
+                fields:
+                  - name: foto
+                    label: Foto
+                    type: image
+                    required: true
+                    options:
+                      media: fotos
+                  - name: omschrijving
+                    label: Wat staat er op de foto?
+                    description: Korte omschrijving voor Google en voor wie de foto niet kan zien.
+                    type: string
+                    required: true
+      - name: fotos-buffetten
+        label: Foto's buffetten
+        type: file
+        path: src/data/fotos-buffetten.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: fotos
+            label: Foto's
+            description: Sleep om de volgorde te veranderen.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{omschrijving}'
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                required: true
+                options:
+                  media: fotos
+              - name: omschrijving
+                label: Wat staat er op de foto?
+                description: Korte omschrijving voor Google en voor wie de foto niet kan zien.
+                type: string
+                required: true

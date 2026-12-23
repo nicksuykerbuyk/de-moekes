@@ -1,0 +1,65 @@
+formules:
+  - naam: Hartverwarmende koffietafel
+    prijs: €24,50 p.p.
+    inhoud:
+      - Assortiment van broodjes (2 stuks) en 1 sandwich
+      - Assortiment koffiekoeken (1 p.p.)
+      - Charcuterie & kaas
+      - Koffie en thee inbegrepen
+    saladetitel: Keuze uit 2 huisgemaakte salades
+    salades:
+      - Kipcurry
+      - Preparé
+      - Eiersalade
+      - Vleessalade
+      - Krabsalade
+      - Tonijnsalade
+  - naam: De Moekes koffietafel
+    prijs: €28 p.p.
+    inhoud:
+      - Assortiment van broodjes (2 stuks) en 1 sandwich
+      - Assortiment koffiekoeken (1 p.p.)
+      - Charcuterie
+      - Kaas en brie
+      - Koffie en thee inbegrepen
+    saladetitel: Keuze uit 2 huisgemaakte salades
+    salades:
+      - Kipcurry
+      - Preparé
+      - Eiersalade
+      - Vleessalade
+      - Krabsalade
+      - Tonijnsalade
+      - Gerookte zalmsalade
+extras:
+  - naam: Rozijnenbrood
+    prijs: €0,50
+  - naam: Extra pistolets of sandwich
+    prijs: €1,00 per stuk
+  - naam: Brie
+    prijs: €1,00 p.p.
+  - naam: Extra huisgemaakte salade
+    prijs: €1,00 p.p.
+  - naam: Gerookte zalm
+    prijs: €1,50 p.p.
+  - naam: Frikandellen met kriekjes
+    prijs: €4,00 p.p.
+  - naam: Zoete afsluiter met pralines & cake
+    prijs: €3,00 p.p.
+  - naam: Ontvangst met cava en fruitsap
+    prijs: €3,00 p.p.
+  - naam: Plat- en bruiswater op tafel
+    prijs: €6,00 per fles
+  - naam: Frisdranken, bieren en wijnen
+  - naam: Tafelpapier deluxe
+    prijs: €70,00 per rol
+  - naam: Servetten deluxe
+    prijs: €7,00 per 25 stuks
+  - naam: Verse bloemen op tafel
+voorwaarden:
+  - De tafels worden door ons volledig voor u klaargezet. Tijdens de koffietafel bedienen wij de gasten met koffie en thee.
+  - 'Capaciteit zaal Bij De Moekes: 100 personen.'
+  - Gelieve twee dagen voor de datum het definitieve aantal personen door te geven.
+  - 'De huur van de zaal, bediening en btw zijn bij een koffietafel inbegrepen in de prijs. Duur: 3 uren. Na 3 uur komt er €30 per uur bij.'
+  - Liever een afscheidsreceptie of andere wensen, wij denken graag met u mee.
+afscheidsdienst: €150

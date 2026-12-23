@@ -1,40 +1,54 @@
 /**
  * Alle klantgegevens op één plek.
- * Per klant: dit bestand invullen + src/styles/tokens.css aanpassen.
+ * Prijzen, kaarten en foto's staan hier NIET: die past Wendy zelf aan via Pages CMS (src/data/).
  */
 export const site = {
   /** Volledige URL zonder slash op het einde (nodig voor sitemap en canonical links) */
-  url: 'https://example.be',
+  url: 'https://demoekes.be',
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
-  previewUrl: '',
-  name: 'Bedrijfsnaam',
+  previewUrl: 'https://de-moekes.nick-c6f.workers.dev',
+  /** Bij de livegang op true zetten: dan test de klikronde het echte domein */
+  live: false,
+  name: 'De Moekes',
   /** Standaard SEO-omschrijving, per pagina te overschrijven */
-  description: 'Korte omschrijving van het bedrijf (± 150 tekens).',
+  description: 'Feestzaal, feestelijke buffetten en koffietafels in Essen. Kom je Bij De Moekes, dan voelt het een beetje als thuiskomen.',
   locale: 'nl-BE',
   /** Standaard deelafbeelding (1200×630) in /public */
   ogImage: '/og-image.jpg',
 
   contact: {
-    email: 'info@example.be',
-    phone: '',
-    /** Laat leeg wat niet van toepassing is */
+    person: 'Wendy Koevoets',
+    email: 'info@demoekes.be',
+    phone: '04 98 11 18 72',
+    phoneHref: 'tel:+32498111872',
+    /** Adres van de feestzaal */
     address: {
-      street: '',
-      postalCode: '',
-      city: '',
+      street: 'Moerkantsebaan 285a',
+      postalCode: '2910',
+      city: 'Essen',
       country: 'BE',
     },
-    vat: '', // BE0123.456.789
+    vat: 'BE0677.878.164',
+    /** Rekeningnummer in de footer. Dat voor de waarborg staat in src/data/zaalhuur.yml. */
+    iban: 'BE02 7360 3595 5540',
+  },
+
+  /** Wettelijke vermeldingen (overgenomen van de pagina Imprint op de vorige site) */
+  legal: {
+    company: 'De Moekes VOF',
+    address: 'Zwartven 21, 2910 Essen, België',
   },
 
   /** Hoofdmenu. Volgorde = volgorde in de header. */
   nav: [
-    { label: 'Home', href: '/' },
-    { label: 'Contact', href: '/#contact' },
+    { label: 'Feestzaal', href: '/feestzaal-bij-de-moekes/' },
+    { label: 'Feestelijke buffetten', href: '/feestelijke-buffetten/' },
+    { label: 'Koffietafels', href: '/koffietafels/' },
+    { label: 'Info & prijzen', href: '/info-prijzen/' },
   ],
 
   /** Knop rechts in de header (optioneel, zet op null om te verbergen) */
-  headerCta: { label: 'Contacteer ons', href: '/#contact' } as { label: string; href: string } | null,
+  headerCta: { label: 'Contact', href: '/contact/' } as { label: string; href: string } | null,
 
   socials: {
     facebook: '',
@@ -42,62 +56,20 @@ export const site = {
     linkedin: '',
   },
 
-  /** Contactformulier */
-  form: {
-    /** Waar de aanvragen naartoe gaan */
-    to: 'info@example.be',
-    /**
-     * Hoe de mail verstuurd wordt:
-     * - 'smtp':  via de eigen mailbox van de klant (bv. MXroute). Wachtwoord = Secret SMTP_PASSWORD.
-     * - 'brevo': via Brevo. API-sleutel = Secret BREVO_API_KEY.
-     */
-    provider: 'smtp' as 'smtp' | 'brevo',
-    /**
-     * Afzender. Bij smtp: het adres van de mailbox zelf (anders faalt SPF/DKIM).
-     * Bij brevo: een geverifieerde afzender in Brevo.
-     */
-    from: { email: 'website@example.be', name: 'Website' },
-    smtp: {
-      /** Bij MXroute: de servernaam uit het MXroute-panel (bv. xxx.mxrouting.net) */
-      host: 'mail.example.be',
-      /** 465 = TLS (aanbevolen), 587 = STARTTLS */
-      port: 465,
-      username: 'website@example.be',
-      /** Naam van de mailprovider voor de privacyverklaring (bv. 'MXroute') */
-      providerName: 'MXroute',
-    },
-    /**
-     * Turnstile site key (publiek). Dit is de testsleutel van Cloudflare,
-     * die altijd slaagt: vervangen door de echte sleutel per site.
-     */
-    turnstileSiteKey: '1x00000000000000000000AA',
-  },
-
-  /**
-   * Bezoekersstatistieken gebeuren standaard via Cloudflare Web Analytics (zonder cookies,
-   * automatisch ingevoegd door Cloudflare, aan te zetten per zone in het dashboard).
-   * Google Analytics 4 en de Meta-pixel alleen als de klant het echt nodig heeft.
-   * Allebei leeg = geen trackers en geen cookiebanner (standaard).
-   * Eén ingevuld = cookiebanner verschijnt, het script laadt pas na toestemming.
-   */
+  /** Allebei leeg = geen trackers en geen cookiebanner (standaard). */
   analytics: {
     ga4Id: '',
     /** Meta-pixel-id. Ook de CSP in public/_headers aanvullen (zie CookieBanner.astro). */
     metaPixelId: '',
   },
 
-  /**
-   * Privacyverklaring: wordt automatisch opgebouwd uit de instellingen hierboven.
-   * Hier alleen aanvullen wat niet af te leiden is.
-   */
+  /** Privacyverklaring: wordt automatisch opgebouwd uit de instellingen hierboven. */
   privacy: {
     /** Datum van de laatste wijziging (JJJJ-MM-DD) */
-    updated: '2026-12-03',
-    /** Hoe lang berichten via het formulier bewaard worden. Afstemmen met de klant. */
-    retention: 'zolang nodig is om je vraag te behandelen en eventuele opvolging te verzorgen',
+    updated: '2026-12-23',
     /** Ingesloten inhoud via <Embed> (laadt pas na een klik): 'youtube' en/of 'maps' */
     embeds: [] as ('youtube' | 'maps')[],
-    /** Extra diensten die persoonsgegevens verwerken (bv. een boekingstool of een andere <Embed type="iframe">) */
+    /** Extra diensten die persoonsgegevens verwerken */
     extraProcessors: [] as { name: string; purpose: string; url: string }[],
   },
 };

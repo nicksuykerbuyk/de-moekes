@@ -1,0 +1,10 @@
+---
+/** Bloemetje tussen twee lijntjes, onder titels. */
+---
+<span class="ornament" aria-hidden="true">
+  <svg viewBox="0 0 24 24" width="20" height="20"><g fill="currentColor"><ellipse cx="12" cy="6.5" rx="3.2" ry="4.4" /><ellipse cx="12" cy="6.5" rx="3.2" ry="4.4" transform="rotate(72 12 12)" /><ellipse cx="12" cy="6.5" rx="3.2" ry="4.4" transform="rotate(144 12 12)" /><ellipse cx="12" cy="6.5" rx="3.2" ry="4.4" transform="rotate(216 12 12)" /><ellipse cx="12" cy="6.5" rx="3.2" ry="4.4" transform="rotate(288 12 12)" /></g></svg>
+</span>
+<style>
+  .ornament { display: flex; align-items: center; justify-content: center; gap: var(--space-xs); color: var(--color-accent); }
+  .ornament::before, .ornament::after { content: ''; width: 2.5rem; border-top: 1px solid var(--color-sand-dark); }
+</style>

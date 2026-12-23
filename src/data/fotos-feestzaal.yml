@@ -1,0 +1,14 @@
+albums:
+  - titel: Halloween
+    tekst: Vier Halloween bij De Moekes!
+    fotos:
+      - foto: /src/assets/fotos/halloween-5.jpg
+        omschrijving: Bar van De Moekes met Halloweenversiering
+      - foto: /src/assets/fotos/halloween-4.jpg
+        omschrijving: Rotan zetel met een grote zwarte spin en oranje kussens
+      - foto: /src/assets/fotos/halloween-3.jpg
+        omschrijving: Zithoek met gele lampjes en een griezelige pop
+      - foto: /src/assets/fotos/halloween-2.jpg
+        omschrijving: Blauw verlichte griezelpop en herfsttakken aan de bar
+      - foto: /src/assets/fotos/halloween-1.jpg
+        omschrijving: Feestzaal met gedekte tafels en herfstversiering

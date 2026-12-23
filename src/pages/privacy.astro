@@ -1,31 +1,26 @@
 ---
 /**
  * Privacyverklaring, automatisch opgebouwd uit src/site.config.ts
- * (bedrijfsgegevens, mailverzending, Analytics, cookies, ingesloten inhoud, extra verwerkers).
+ * (bedrijfsgegevens, Analytics, extra verwerkers).
+ * De Moekes heeft geen contactformulier: de tekst daarover is weggelaten.
  *
  * Dit sjabloon is één keer juridisch na te lezen; daarna geldt het voor alle sites.
- * Per klant enkel site.config.ts juist invullen (vooral privacy.retention en extraProcessors).
+ * Per klant enkel site.config.ts juist invullen (vooral privacy.extraProcessors).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../site.config';
 import ConsentSections from '../components/privacy/ConsentSections.astro';
 import { consentProcessors } from '../lib/consent';
 
-const { contact, form, privacy } = site;
-const address = contact.address.street
-  ? `${contact.address.street}, ${contact.address.postalCode} ${contact.address.city}`
-  : '';
+const { contact, privacy } = site;
 const updated = new Date(privacy.updated).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });
 
 const processors = [
   {
     name: 'Cloudflare, Inc.',
-    purpose: 'hosting van de website, beveiliging, anonieme bezoekersstatistieken zonder cookies (Cloudflare Web Analytics) en spambescherming van het contactformulier (Cloudflare Turnstile)',
+    purpose: 'hosting en beveiliging van de website en anonieme bezoekersstatistieken zonder cookies (Cloudflare Web Analytics)',
     url: 'https://www.cloudflare.com/privacypolicy/',
   },
-  ...(form.provider === 'brevo'
-    ? [{ name: 'Brevo (Sendinblue SAS, Frankrijk)', purpose: 'doorsturen van berichten via het contactformulier', url: 'https://www.brevo.com/legal/privacypolicy/' }]
-    : [{ name: form.smtp.providerName || 'onze e-mailprovider', purpose: 'ontvangen en bewaren van berichten via het contactformulier', url: '' }]),
   ...consentProcessors,
   ...privacy.extraProcessors,
 ];
@@ -39,29 +34,12 @@ const processors = [
 
       <h2>Wie is verantwoordelijk?</h2>
       <p>
-        {site.name}{address && `, ${address}`}{contact.vat && ` (ondernemingsnummer ${contact.vat})`} is
+        {site.legal.company}, {site.legal.address}{contact.vat && ` (ondernemingsnummer ${contact.vat})`} is
         verantwoordelijk voor de verwerking van je persoonsgegevens via deze website.
         Vragen over je privacy kun je stellen via <a href={`mailto:${contact.email}`}>{contact.email}</a>.
       </p>
 
       <h2>Welke gegevens verwerken we en waarom?</h2>
-      <h3>Contactformulier</h3>
-      <p>
-        Als je het contactformulier invult, ontvangen we je naam, e-mailadres, je bericht en, als je dat invult,
-        je telefoonnummer. We gebruiken die gegevens alleen om je vraag te beantwoorden en op te volgen.
-        Dit gebeurt op basis van je toestemming en, als je vraag over onze diensten gaat, om op je verzoek
-        stappen te zetten vóór een eventuele overeenkomst.
-      </p>
-      <p>
-        De website zelf slaat je bericht niet op: het wordt rechtstreeks als e-mail naar ons doorgestuurd.
-        We bewaren berichten {privacy.retention}.
-      </p>
-      <h3>Spambescherming</h3>
-      <p>
-        Om misbruik van het formulier te voorkomen, gebruiken we Cloudflare Turnstile. Daarbij worden technische
-        gegevens verwerkt, zoals je IP-adres en kenmerken van je browser. Dit gebeurt op basis van ons
-        gerechtvaardigd belang om de website te beveiligen.
-      </p>
       <h3>Technische gegevens</h3>
       <p>
         Bij elk bezoek verwerkt onze hostingprovider technische gegevens, zoals je IP-adres en het type browser,

@@ -1,56 +1,72 @@
 /**
- * Vaste velden voor inhoud die zich herhaalt (vergelijkbaar met ACF-veldgroepen).
- * Enkel gebruiken waar het zinvol is: diensten, realisaties, blog, team…
- * Eenmalige pagina's (homepage, over ons) bouw je gewoon vrij in src/pages.
- *
- * Elk item = één markdownbestand in src/content/<collectie>/.
- * Bestanden die met _ beginnen worden genegeerd (handig voor drafts).
- * Ongebruikte collecties mag je per klant gewoon weghalen.
+ * Inhoud die Wendy zelf aanpast via Pages CMS (zie .pages.yml in de root).
+ * De schema's zijn streng: klopt er iets niet (lege prijs, lege lijst, foto die niet bestaat…),
+ * dan mislukt de build en blijft de vorige versie van de site online.
  */
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const diensten = defineCollection({
-  loader: glob({ base: './src/content/diensten', pattern: '**/[^_]*.md' }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      /** Korte intro voor overzichten en de meta description */
-      summary: z.string().max(170),
-      image: image().optional(),
-      imageAlt: z.string().optional(),
-      order: z.number().default(0),
-      seoTitle: z.string().optional(),
-    }),
-});
+const tekst = z.string().trim().min(1);
+/** Mag leeg blijven in Pages CMS */
+const optioneel = z.string().trim().nullish();
+const bestand = (pattern: string) => glob({ base: './src/data', pattern });
 
-const realisaties = defineCollection({
-  loader: glob({ base: './src/content/realisaties', pattern: '**/[^_]*.md' }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      summary: z.string().max(170).optional(),
-      location: z.string().optional(),
-      date: z.coerce.date().optional(),
-      cover: image(),
-      coverAlt: z.string(),
-      gallery: z.array(z.object({ src: image(), alt: z.string() })).default([]),
-    }),
-});
+const regel = z.object({ naam: tekst, prijs: optioneel, uitleg: optioneel });
+const groep = z.object({ naam: tekst, uitleg: optioneel, regels: z.array(regel.extend({ prijs: tekst })).min(1) });
+const foto = z.object({ foto: tekst, omschrijving: tekst });
 
-const blog = defineCollection({
-  loader: glob({ base: './src/content/blog', pattern: '**/[^_]*.md' }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      description: z.string().max(170),
-      date: z.coerce.date(),
-      updated: z.coerce.date().optional(),
-      cover: image().optional(),
-      coverAlt: z.string().optional(),
-      draft: z.boolean().default(false),
+export const collections = {
+  buffetten: defineCollection({
+    loader: bestand('buffetten.yml'),
+    schema: z.object({
+      buffetten: z
+        .array(
+          z.object({
+            naam: tekst,
+            onderdelen: z.array(z.object({ titel: optioneel, gerechten: z.array(tekst).min(1) })).nullish(),
+            prijzen: z.array(z.object({ naam: optioneel, uitleg: optioneel, prijs: tekst, kinderprijs: optioneel })).min(1),
+            opmerking: optioneel,
+          }),
+        )
+        .min(1),
     }),
-});
-
-export const collections = { diensten, realisaties, blog };
+  }),
+  buffetInfo: defineCollection({
+    loader: bestand('buffet-info.yml'),
+    schema: z.object({ groepsbuffetten: tekst, privefeest: tekst }),
+  }),
+  /** Avondhapjes en de twee drankenkaarten: groepen met regels en prijzen */
+  kaarten: defineCollection({
+    loader: bestand('{avondhapjes,drankenkaart-*}.yml'),
+    schema: z.object({ titel: optioneel, intro: optioneel, groepen: z.array(groep).min(1), opmerking: optioneel }),
+  }),
+  koffietafels: defineCollection({
+    loader: bestand('koffietafels.yml'),
+    schema: z.object({
+      formules: z.array(z.object({ naam: tekst, prijs: tekst, inhoud: z.array(tekst).min(1), saladetitel: optioneel, salades: z.array(tekst).nullish() })).min(1),
+      extras: z.array(z.object({ naam: tekst, prijs: optioneel })).min(1),
+      voorwaarden: z.array(tekst).min(1),
+      afscheidsdienst: tekst,
+    }),
+  }),
+  zaalhuur: defineCollection({
+    loader: bestand('zaalhuur.yml'),
+    schema: z.object({
+      tarieven: z.array(regel.extend({ prijs: tekst })).min(1),
+      opmerking: optioneel,
+      avondformule: z.object({ prijs: tekst, tekst }),
+      afspraken: z.array(tekst).min(1),
+      waarborg: z.object({ prijs: tekst, tekst, rekeningnummer: tekst }),
+      verhuurcontract: optioneel,
+    }),
+  }),
+  fotosFeestzaal: defineCollection({
+    loader: bestand('fotos-feestzaal.yml'),
+    schema: z.object({ albums: z.array(z.object({ titel: tekst, tekst: optioneel, fotos: z.array(foto).min(1) })).nullish() }),
+  }),
+  fotosBuffetten: defineCollection({
+    loader: bestand('fotos-buffetten.yml'),
+    schema: z.object({ fotos: z.array(foto).nullish() }),
+  }),
+};

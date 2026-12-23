@@ -1,0 +1,43 @@
+titel: Per consumptie bij groepsbuffetten
+groepen:
+  - naam: Koffie & thee
+    regels:
+      - naam: Koffie / thee
+        prijs: € 2,50
+  - naam: Water & frisdranken
+    regels:
+      - naam: Chaudfontaine
+        prijs: € 2,50
+      - naam: Coca-Cola / Coca-Cola Zero
+        prijs: € 2,50
+      - naam: Fanta / Sprite
+        prijs: € 2,50
+      - naam: Fruitsap
+        prijs: € 2,50
+      - naam: Ice Tea / Ice Tea Green
+        prijs: € 3,00
+      - naam: Tonic
+        prijs: € 3,00
+  - naam: Wijn & cava
+    regels:
+      - naam: Zoete wijn
+        prijs: € 4,00
+      - naam: Witte wijn / rosé / rode wijn
+        prijs: € 3,50
+      - naam: Cava / Cava 0.0
+        prijs: € 4,00
+  - naam: Bieren
+    regels:
+      - naam: Stella / Stella 0.0
+        prijs: € 2,50
+      - naam: Palm / Kriek
+        prijs: € 3,00
+      - naam: Leffe Blond / Donker / 0.0
+        prijs: € 3,50
+      - naam: Duvel
+        prijs: € 3,50
+      - naam: Westmalle Dubbel / Tripel
+        prijs: € 4,00
+      - naam: Jupiler / Jupiler Blue
+        prijs: € 2,50
+opmerking: Eigen dranken meebrengen is niet toegestaan.

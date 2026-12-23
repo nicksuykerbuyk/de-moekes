@@ -1,0 +1,61 @@
+---
+/** Alles op deze pagina: src/data/zaalhuur.yml (aan te passen via Pages CMS) */
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Prijslijst from '../components/Prijslijst.astro';
+import { alineas } from '../lib/alineas';
+import hero from '../assets/hero-bloemen.jpg';
+
+const { tarieven, opmerking, avondformule, afspraken, waarborg, verhuurcontract } = (await getEntry('zaalhuur', 'zaalhuur'))!.data;
+---
+
+<BaseLayout title="Info & prijzen" description="Feestzaal huren in Essen: tarieven per uur, avondformule, praktische afspraken en waarborg van Feestzaal Bij De Moekes.">
+  <PageHero title="Informatie & prijzen" image={hero} position="50% 25%"><p>Feestzaal Bij De Moekes</p></PageHero>
+
+  <section class="section">
+    <div class="container blokken">
+      <div class="stack">
+        <h2>Praktische informatie &amp; tarieven</h2>
+        <Prijslijst regels={tarieven} />
+        {opmerking && <p><em>{opmerking}</em></p>}
+      </div>
+      <aside class="formule prose">
+        <h2>Onze avondformule</h2>
+        <p class="formule__prijs">{avondformule.prijs}</p>
+        {alineas(avondformule.tekst).map((a) => <p>{a}</p>)}
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="afspraken">
+    <div class="container container--narrow prose">
+      <h2>Praktische afspraken</h2>
+      <ul>{afspraken.map((a) => <li>{a}</li>)}</ul>
+      <p><em>Alvast bedankt om met respect om te gaan met ons zaaltje.</em></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow prose">
+      <h2>Waarborg</h2>
+      <p><strong>Waarborg bij feesten met DJ: {waarborg.prijs}</strong></p>
+      {alineas(waarborg.tekst).map((a) => <p>{a}</p>)}
+      <p>Rekeningnummer: {waarborg.rekeningnummer}</p>
+      <p class="knoppen">
+        <a class="btn btn--primary" href="/contact/">Datum aanvragen</a>
+        {verhuurcontract && <a class="btn btn--outline" href={verhuurcontract} target="_blank">Verhuurcontract (pdf)</a>}
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose > :first-child { margin-top: 0; }
+  .blokken { display: grid; gap: var(--space-l); align-items: start; }
+  .formule { padding: var(--space-l) var(--space-m); text-align: center; background: var(--color-bg-alt); border: 4px double var(--color-sand-dark); border-radius: var(--radius-l); }
+  .formule__prijs { font-family: var(--font-heading); font-size: var(--text-xxl); line-height: 1.2; font-weight: 700; font-variant-numeric: lining-nums; color: var(--color-accent); }
+  .prose li::marker { color: var(--color-accent); }
+  .knoppen { display: flex; flex-wrap: wrap; gap: var(--space-s); }
+  @media (min-width: 861px) { .blokken { grid-template-columns: 1.4fr 1fr; gap: var(--space-xl); } }
+</style>

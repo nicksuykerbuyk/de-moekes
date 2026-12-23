@@ -1,0 +1,41 @@
+tarieven:
+  - naam: Huur van de zaal
+    prijs: €30 per uur
+    uitleg: Minimum 6 uur. Het einduur wordt automatisch geregistreerd.
+  - naam: Onderhoud en opkuis
+    prijs: €75
+    uitleg: Vaste kost, enkel bij privéverhuur zonder buffet.
+  - naam: Verwarming
+    prijs: €45 per reservatie
+    uitleg: Vaste bijdrage bij gebruik van verwarming.
+  - naam: Gebruik van keukenservies
+    prijs: €75
+  - naam: Gebruik van afwasmachine
+    prijs: €75
+opmerking: Onze prijzen zijn inclusief btw. Tafels en stoelen voor 100 personen beschikbaar.
+avondformule:
+  prijs: €485
+  tekst: |-
+    Geef je een avondfeest met DJ? Dan kan je genieten van onze vaste avondformule!
+
+    Inclusief gebruik van zaal, barbediening, openen en afsluiten. Van 18:00 tot 2:30.
+afspraken:
+  - Onze zaal biedt plaats voor maximum 100 personen.
+  - De huurder is aansprakelijk voor schade aan zaal en meubilair.
+  - De verhuurder is niet aansprakelijk voor verlies of diefstal van persoonlijke goederen.
+  - Alle dranken worden verplicht afgenomen via De Moekes. Eigen dranken zijn niet toegestaan.
+  - De huurder voorziet zelf vuilniszakken. Vuilnis dient meegenomen te worden door de huurder.
+  - Roken is enkel toegestaan buiten op het terras.
+  - In de zaal is geen muziekvoorziening aanwezig. Eventuele muziekinstallaties moeten dezelfde nacht na het evenement verwijderd worden. De huurder is zelf verantwoordelijk voor de aanvraag en betaling van de SABAM-vergunning.
+  - Bij feesten met DJ mag muziek uiterlijk gespeeld worden tot 2:30.
+  - Het is niet toegestaan om te boren, te plakken of te nieten in muren, plafonds of meubilair. Versiering dient schadevrij aangebracht en verwijderd te worden.
+  - Het gebruik van open vuur, kaarsen of andere vuurbronnen is niet toegestaan. Enkel kaarsen op batterijen zijn toegelaten.
+  - Kinderen blijven steeds onder toezicht van een volwassene. De verhuurder kan niet aansprakelijk gesteld worden voor ongevallen.
+waarborg:
+  prijs: €250
+  tekst: |-
+    Deze waarborg dient als garantie voor het correct naleven van de afspraken, het proper achterlaten van de zaal, het servies en het respecteren van het materiaal.
+
+    Na controle van de zaal na afloop van het evenement wordt de waarborg volledig terugbetaald, op voorwaarde dat alles in goede staat en proper werd achtergelaten. Indien er schade is, extra schoonmaak nodig is of de afwas niet werd gedaan zoals afgesproken, kunnen deze kosten geheel of gedeeltelijk van de waarborg worden ingehouden.
+  rekeningnummer: BE12 9795 2669 9392
+verhuurcontract: /documenten/verhuurcontract.pdf

@@ -1,0 +1,9 @@
+fotos:
+  - foto: /src/assets/fotos/feestbuffet.jpg
+    omschrijving: Feestbuffet met schalen pastasalade, groentjes en gevulde eitjes
+  - foto: /src/assets/fotos/warm-buffet.jpg
+    omschrijving: Warm buffet met kroketten en warme schotels
+  - foto: /src/assets/fotos/gedekte-tafel.jpg
+    omschrijving: Feestelijk gedekte tafels met bloemen en kaarsen
+  - foto: /src/assets/fotos/ijsjesbuffet.jpg
+    omschrijving: IJsjesbuffet met slagroomsoesjes en aardbeien

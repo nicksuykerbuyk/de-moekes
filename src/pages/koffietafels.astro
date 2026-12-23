@@ -1,0 +1,91 @@
+---
+/** Formules, extra's en voorwaarden: src/data/koffietafels.yml (aan te passen via Pages CMS) */
+import { Picture } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Prijslijst from '../components/Prijslijst.astro';
+import { site } from '../site.config';
+import hero from '../assets/hero-lelie.jpg';
+import tafels from '../assets/fotos/koffietafel-gedekte-tafels.jpg';
+import wendy from '../assets/wendy-boeket.jpg';
+
+const { formules, extras, voorwaarden, afscheidsdienst } = (await getEntry('koffietafels', 'koffietafels'))!.data;
+---
+
+<BaseLayout title="Koffietafels" description="Een verzorgde koffietafel in Essen, Bij De Moekes. Wij nemen uw zorgen uit handen. Bekijk de formules, extra's en voorwaarden.">
+  <PageHero title="Koffietafel" image={hero}><p>Wij nemen uw zorgen uit handen</p></PageHero>
+
+  <section class="section">
+    <div class="container stack">
+      <h2 class="midden">Koffietafel opties</h2>
+      <Picture src={tafels} alt="Gedekte tafels met een mand bloemen voor een koffietafel" formats={['avif', 'webp']} widths={[480, 800, 1160, 1600]} sizes="(min-width: 1200px) 1160px, 92vw" class="breed" />
+      <div class="formules">
+        {formules.map((f) => (
+          <article class="formule">
+            <h3>{f.naam}</h3>
+            <p class="formule__prijs">{f.prijs}</p>
+            <ul>{f.inhoud.map((i) => <li>{i}</li>)}</ul>
+            {f.salades && f.salades.length > 0 && (
+              <div>
+                <p><strong>{f.saladetitel || 'Salades naar keuze'}:</strong></p>
+                <ul class="salades">{f.salades.map((s) => <li>{s}</li>)}</ul>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container container--narrow stack">
+      <h2 class="midden">Onze extra's (optioneel)</h2>
+      <p class="midden"><em>Prijzen per persoon</em></p>
+      <Prijslijst regels={extras} />
+      <p class="midden"><strong>Koffietafels kunnen ook in buffetvorm.</strong></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow prose midden">
+      <h2>Informatie &amp; voorwaarden</h2>
+      {voorwaarden.map((v) => <p>{v}</p>)}
+      <p class="slogan">Zoals jij het wil</p>
+      <p>Afscheidsdienst Bij De Moekes: <strong>{afscheidsdienst}</strong></p>
+      <p>U mag uw wensen en gegevens doormailen naar <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> en wij nemen persoonlijk contact met u op.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container verhaal">
+      <div class="prose">
+        <h2>Mijn verhaal</h2>
+        <p>Ik ben een gelukkig getrouwde vrouw, mama van twee prachtige dochters en een engeltje.</p>
+        <p>Na 23 weken zwangerschap is mijn eerste dochtertje geboren, ze draagt de naam Sky.<br />Zo klein en kwetsbaar, niet sterk genoeg voor deze wereld.<br />Uit liefde hebben we haar laten gaan.<br />Toen in die tijd werden geboortes onder de 24 weken niet erkend. Terug naar huis..</p>
+        <p>Door deze gebeurtenis weet ik hoe belangrijk rouwverwerking is, ook de uitvaartdienst en zeker ook de koffietafel, het samenzijn met familie en vrienden.<br />En daarom verzorg ik met heel veel liefde “onze koffietafel” waarbij het mij telkens een goed gevoel geeft om dat te kunnen doen wat ik voor haar niet heb kunnen doen.</p>
+        <p><em>- {site.contact.person}</em></p>
+      </div>
+      <Picture src={wendy} alt="Wendy Koevoets met een boeket witte bloemen" formats={['avif', 'webp']} widths={[400, 600, 1000]} sizes="(min-width: 861px) 480px, 92vw" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .midden { text-align: center; }
+  .prose > :first-child { margin-top: 0; }
+  .stack :global(.breed) { width: 100%; aspect-ratio: 5 / 2; object-fit: cover; border-radius: var(--radius-l); }
+  .formules { display: grid; gap: var(--space-m); }
+  .formule { display: grid; align-content: start; gap: var(--space-s); padding: var(--space-l) var(--space-m); border: 1px solid var(--color-border); border-radius: var(--radius-l); }
+  .formule h3 { font-size: var(--text-xl); }
+  .formule__prijs { font-family: var(--font-heading); font-size: var(--text-l); font-weight: 700; font-variant-numeric: lining-nums; color: var(--color-accent); }
+  .formule ul { padding-left: 1.2em; }
+  .formule li::marker { color: var(--color-accent); }
+  .salades { columns: 2; }
+  .slogan { font-family: var(--font-heading); font-style: italic; font-size: var(--text-l); color: var(--color-accent); }
+  .verhaal { display: grid; gap: var(--space-l); }
+  .verhaal :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-l); }
+  @media (max-width: 600px) { .stack :global(.breed) { aspect-ratio: 3 / 2; } }
+  @media (min-width: 761px) { .formules { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 861px) { .verhaal { grid-template-columns: 1.2fr 1fr; align-items: center; gap: var(--space-xl); } }
+</style>

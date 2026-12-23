@@ -1,0 +1,22 @@
+---
+/** Menukaart met groepen en prijzen (avondhapjes, drankenkaarten): src/data/<naam>.yml */
+import { getEntry } from 'astro:content';
+import Menukaart from './Menukaart.astro';
+import Prijslijst from './Prijslijst.astro';
+interface Props { naam: string; titel: string }
+const { naam, titel } = Astro.props;
+const { titel: ondertitel, intro, groepen, opmerking } = (await getEntry('kaarten', naam))!.data;
+---
+<Menukaart titel={titel} ondertitel={ondertitel ?? intro} opmerking={opmerking}>
+  {groepen.map((g) => (
+    <section>
+      <h4>{g.naam}</h4>
+      {g.uitleg && <p class="uitleg">{g.uitleg}</p>}
+      <Prijslijst regels={g.regels} />
+    </section>
+  ))}
+</Menukaart>
+<style>
+  h4 { width: fit-content; margin: 0 auto var(--space-xs); padding: 0.3em 1em; background: var(--color-sand); border-radius: 99px; font-weight: 600; text-align: center; }
+  .uitleg { text-align: center; }
+</style>

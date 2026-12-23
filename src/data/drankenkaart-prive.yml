@@ -1,0 +1,33 @@
+titel: Per fles bij privézaalhuur
+groepen:
+  - naam: Water & frisdranken
+    regels:
+      - naam: Chaudfontaine
+        prijs: € 6,00
+      - naam: Frisdranken
+        uitleg: Coca-Cola, Coca-Cola Zero, Fanta, Sprite, Tonic, Ice Tea, Ice Tea Green, fruitsap
+        prijs: € 9,00
+  - naam: Wijn & cava
+    regels:
+      - naam: Wijnen
+        uitleg: Zoete wijn, witte wijn, rode wijn, rosé
+        prijs: € 16,50
+      - naam: Cava / Cava 0.0
+        prijs: € 18,00
+  - naam: Bieren
+    regels:
+      - naam: Stella
+        prijs: € 2,20
+      - naam: Stella 0.0
+        prijs: € 2,20
+      - naam: Palm
+        prijs: € 2,70
+      - naam: Kriek
+        prijs: € 2,70
+      - naam: Leffe Blond / Donker / 0.0
+        prijs: € 3,30
+      - naam: Duvel
+        prijs: € 3,80
+      - naam: Westmalle Trappist / Tripel
+        prijs: € 3,80
+opmerking: Alle dranken worden uitsluitend verzorgd door Feestzaal Bij De Moekes. Eigen dranken meebrengen is niet toegestaan.

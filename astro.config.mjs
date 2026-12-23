@@ -8,7 +8,7 @@ export default defineConfig({
   // Commit van deze build (Cloudflare Workers Builds), zichtbaar op /build.txt voor de automatische klikronde.
   vite: { define: { __BUILD_ID__: JSON.stringify(process.env.WORKERS_CI_COMMIT_SHA ?? 'lokaal') } },
   site: site.url,
-  // Pagina's worden vooraf als HTML gebouwd; enkel /api/contact draait als Worker.
+  // Alle pagina's worden vooraf als HTML gebouwd (deze site heeft geen contactformulier).
   output: 'static',
   // Geen sessies nodig (scheelt een KV-namespace per site).
   session: false,
@@ -19,35 +19,34 @@ export default defineConfig({
   adapter: cloudflare({ imageService: 'compile' }),
   integrations: [
     sitemap({
-      filter: (page) => !['/bedankt/', '/privacy/', '/404/'].some((p) => page.endsWith(p)),
+      filter: (page) => !['/privacy/', '/wettelijke-vermeldingen/', '/404/'].some((p) => page.endsWith(p)),
     }),
   ],
 
-  /**
-   * Lettertypes. Astro downloadt ze tijdens de build en host ze op de site zelf
-   * (geen verbinding met Google of een ander CDN = GDPR-proof).
-   * Gebruik in CSS via de cssVariable, zie src/styles/tokens.css.
-   *
-   * Voorbeelden per klant:
-   *   { provider: fontProviders.google(), name: 'Poppins', cssVariable: '--font-brand-heading', weights: [600, 700] }
-   *   { provider: fontProviders.fontshare(), name: 'Satoshi', cssVariable: '--font-brand-body', weights: ['400 700'] }
-   *   { provider: fontProviders.local(), name: 'Merk', cssVariable: '--font-brand-heading',
-   *     options: { variants: [{ weight: '100 900', style: 'normal', src: ['./src/assets/fonts/merk.woff2'] }] } }
-   */
+  /** Lettertypes zoals op de vorige site, uit npm-pakketten: Astro host ze op de site zelf (GDPR-proof). */
   fonts: [
     {
-      // Standaard: Inter (variabel), lokaal uit het npm-pakket @fontsource-variable/inter.
       provider: fontProviders.local(),
-      name: 'Inter',
+      name: 'Lato',
       cssVariable: '--font-brand-body',
       fallbacks: ['system-ui', 'sans-serif'],
       options: {
         variants: [
-          {
-            weight: '100 900',
-            style: 'normal',
-            src: ['./node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'],
-          },
+          { weight: 400, style: 'normal', src: ['./node_modules/@fontsource/lato/files/lato-latin-400-normal.woff2'] },
+          { weight: 400, style: 'italic', src: ['./node_modules/@fontsource/lato/files/lato-latin-400-italic.woff2'] },
+          { weight: 700, style: 'normal', src: ['./node_modules/@fontsource/lato/files/lato-latin-700-normal.woff2'] },
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'Playfair Display',
+      cssVariable: '--font-brand-heading',
+      fallbacks: ['Georgia', 'serif'],
+      options: {
+        variants: [
+          { weight: '400 900', style: 'normal', src: ['./node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2'] },
+          { weight: '400 900', style: 'italic', src: ['./node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2'] },
         ],
       },
     },

@@ -9,24 +9,26 @@
 
 :root {
   /* Kleuren */
-  --color-primary: #1f3a5f;
+  --color-primary: #383838;
   --color-primary-contrast: #ffffff;
-  --color-accent: #e07a3f;
+  --color-accent: #a5286f;
   --color-accent-contrast: #ffffff;
-  --color-text: #1b1b1b;
-  --color-text-muted: #5c5c5c;
-  --color-bg: #ffffff;
-  --color-bg-alt: #f4f2ee;
-  --color-border: #e2ded6;
+  --color-text: #383838;
+  --color-text-muted: #66625c;
+  --color-bg: #fcfbf7;
+  --color-bg-alt: #f4eee3;
+  --color-border: #e8dcca;
+  /* Zandkleur van de footer en de kaders */
+  --color-sand: #e8dcca;
+  --color-sand-dark: #b99a6b;
   --color-success: #2e7d4f;
   --color-error: #b3261e;
 
   /* Lettertypes */
   --font-body: var(--font-brand-body);
-  /* Apart koplettertype? Voeg een tweede font toe met cssVariable '--font-brand-heading' en gebruik die hier. */
-  --font-heading: var(--font-body);
-  --font-weight-heading: 700;
-  --line-height-body: 1.6;
+  --font-heading: var(--font-brand-heading);
+  --font-weight-heading: 500;
+  --line-height-body: 1.65;
   --line-height-heading: 1.15;
 
   /* Typografische schaal (vloeiend tussen mobiel en desktop) */
@@ -43,7 +45,7 @@
   --space-m: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
   --space-l: clamp(2rem, 1.7rem + 1.2vw, 3rem);
   --space-xl: clamp(3rem, 2.4rem + 2.4vw, 5rem);
-  --space-section: clamp(4rem, 3rem + 4vw, 7.5rem);
+  --space-section: clamp(3.25rem, 2.6rem + 3vw, 6rem);
 
   /* Vorm */
   --radius-s: 4px;
@@ -54,7 +56,7 @@
   --shadow-m: 0 8px 24px rgb(0 0 0 / 0.08);
 
   /* Layout */
-  --container-width: 1200px;
+  --container-width: 1160px;
   --container-narrow: 760px;
   --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
   --header-height: 76px;

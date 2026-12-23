@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../site.config';
+const { contact, legal } = site;
+---
+
+<BaseLayout title="Wettelijke vermeldingen" noindex>
+  <section class="section">
+    <div class="container container--narrow prose">
+      <h1>Wettelijke vermeldingen</h1>
+      <p>De eigenaar van deze site is:</p>
+      <p>
+        <strong>{legal.company}</strong><br />
+        {legal.address}<br />
+        E-mail: <a href={`mailto:${contact.email}`}>{contact.email}</a><br />
+        Telefoon: <a href={contact.phoneHref}>{contact.phone}</a><br />
+        Btw: {contact.vat}
+      </p>
+      <p>Wij zijn niet bereid of verplicht om deel te nemen aan geschillenbeslechtingsprocedures voor een arbitragecommissie voor consumentenzaken.</p>
+    </div>
+  </section>
+</BaseLayout>
