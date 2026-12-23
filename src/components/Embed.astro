@@ -1,0 +1,89 @@
+---
+/**
+ * Externe inhoud (YouTube, Google Maps, …) die pas laadt als de bezoeker erop klikt.
+ * Tot dan gaat er niets naar Google/YouTube, dus er is geen cookiebanner voor nodig.
+ *
+ *   <Embed type="youtube" id="VIDEO_ID" title="Rondleiding in de zaak" />
+ *   <Embed type="maps" src="https://www.google.com/maps/embed?pb=…" title="Kaart naar de zaak" />
+ *   <Embed type="iframe" provider="Calendly" src="https://calendly.com/…" title="Afspraak boeken" ratio="4 / 5" />
+ *
+ * Per site ook doen:
+ * - domein toevoegen aan frame-src in public/_headers
+ *   (YouTube: https://www.youtube-nocookie.com, Maps: https://www.google.com);
+ * - 'youtube' en/of 'maps' in site.privacy.embeds zetten (andere diensten in privacy.extraProcessors).
+ */
+import { embedLabels } from '../lib/consent';
+
+interface Props {
+  type: 'youtube' | 'maps' | 'iframe';
+  /** YouTube-video-id */
+  id?: string;
+  /** Volledige embed-URL (maps en iframe) */
+  src?: string;
+  /** Beschrijvende titel voor schermlezers */
+  title: string;
+  /** Naam van de dienst bij type="iframe" */
+  provider?: string;
+  /** Beeldverhouding, bv. "16 / 9" */
+  ratio?: string;
+}
+
+const { type, id, src, title, provider, ratio } = Astro.props;
+const label = type === 'iframe' ? { provider: provider ?? 'een externe dienst', kind: 'inhoud' } : embedLabels[type];
+const frameSrc = type === 'youtube' ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1` : src;
+const openUrl = type === 'youtube' ? `https://www.youtube.com/watch?v=${id}` : undefined;
+const aspect = ratio ?? (type === 'maps' ? '4 / 3' : '16 / 9');
+const kindLabel = label.kind === 'inhoud' ? 'Inhoud' : label.kind === 'video' ? 'Video' : 'Kaart';
+---
+
+<div class="embed" data-embed data-src={frameSrc} data-title={title} style={`--embed-ratio: ${aspect}`}>
+  <div class="embed__placeholder">
+    <p class="embed__title">{title}</p>
+    <p>
+      {`Deze ${label.kind} komt van ${label.provider}. Als je de ${label.kind} laadt, krijgt ${label.provider} gegevens zoals je IP-adres en kan ${label.provider} cookies plaatsen.`}
+      Meer info in onze <a href="/privacy">privacyverklaring</a>.
+    </p>
+    <div class="embed__actions">
+      <button type="button" class="btn btn--primary" data-embed-load>{kindLabel} laden</button>
+      {openUrl && <a href={openUrl} target="_blank" rel="noopener">Bekijk op {label.provider}</a>}
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-embed]').forEach((embed) => {
+    embed.querySelector('[data-embed-load]')?.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = embed.dataset.src ?? '';
+      frame.title = embed.dataset.title ?? '';
+      frame.loading = 'lazy';
+      frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      embed.replaceChildren(frame);
+      embed.dataset.loaded = '';
+    });
+  });
+</script>
+
+<style>
+  .embed {
+    aspect-ratio: var(--embed-ratio);
+    width: 100%;
+    min-height: 14rem;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background: color-mix(in srgb, var(--color-primary) 8%, var(--color-bg));
+    border: 1px solid var(--color-border);
+  }
+  .embed__placeholder {
+    height: 100%;
+    display: grid; align-content: center; gap: var(--space-s);
+    padding: var(--space-m);
+    font-size: var(--text-s);
+    overflow: auto;
+  }
+  .embed__title { font-weight: 700; font-size: var(--text-m); }
+  .embed__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s); }
+  .embed :global(iframe) { width: 100%; height: 100%; border: 0; display: block; }
+</style>

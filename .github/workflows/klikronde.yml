@@ -1,0 +1,52 @@
+# Automatische klikronde na elke push naar main (en met de hand via "Run workflow").
+# Mislukt er iets, dan stuurt GitHub een mail met de fout; screenshots staan in "klikronde-rapport".
+name: Klikronde
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Te testen adres (leeg = de site uit site.config.ts)
+        required: false
+
+concurrency:
+  group: klikronde
+  cancel-in-progress: true
+
+jobs:
+  klikronde:
+    # Niet in de starter zelf: die staat nergens online
+    if: github.repository != 'nicksuykerbuyk/billie-astro-starter'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      # Nog geen adres in site.config.ts (nieuwe repo)? Dan zet dit KLIKRONDE_SKIP=1 en slaan we de rest over.
+      - name: Wachten tot de nieuwe versie online staat
+        run: node scripts/wait-for-deploy.mjs
+        env:
+          KLIKRONDE_URL: ${{ inputs.url }}
+          EXPECTED_SHA: ${{ github.event_name == 'push' && github.sha || '' }}
+      - run: npm ci
+        if: env.KLIKRONDE_SKIP != '1'
+      - run: npx playwright install --with-deps chromium
+        if: env.KLIKRONDE_SKIP != '1'
+      - name: Klikronde (desktop + gsm)
+        if: env.KLIKRONDE_SKIP != '1'
+        run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: klikronde-rapport
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

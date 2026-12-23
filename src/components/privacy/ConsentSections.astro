@@ -1,0 +1,45 @@
+---
+/**
+ * Stukken van de privacyverklaring over ingesloten inhoud en cookies.
+ * Alles volgt uit site.analytics (ga4Id, metaPixelId) en site.privacy.embeds.
+ */
+import { site } from '../../site.config';
+import { needsConsent, embedLabels } from '../../lib/consent';
+
+const { ga4Id, metaPixelId } = site.analytics;
+const embeds = site.privacy.embeds.map((e) => embedLabels[e]);
+const embedList = embeds.map((e) => `${e.kind === 'video' ? "video's" : 'kaarten'} van ${e.provider}`).join(' en ');
+const embedProviders = embeds.map((e) => e.provider).join(' en ');
+const plural = embeds.length > 1;
+---
+
+{embeds.length > 0 && (
+  <>
+    <h2>Ingesloten inhoud</h2>
+    <p>
+      Op deze website staan {embedList}. Die worden pas geladen als je daar zelf op klikt. Doe je dat, dan
+      {plural ? ' krijgen ' : ' krijgt '}{embedProviders} gegevens zoals je IP-adres en
+      {plural ? ' kunnen ze ' : ` kan ${embedProviders} `}cookies plaatsen, volgens het eigen privacybeleid van
+      {plural ? ' die diensten' : ' die dienst'}. Klik je niet, dan wordt er niets doorgegeven.
+    </p>
+  </>
+)}
+
+<h2>Cookies</h2>
+{needsConsent ? (
+  <>
+    <p>We plaatsen alleen cookies die niet strikt noodzakelijk zijn als je daar toestemming voor geeft:</p>
+    <ul>
+      {ga4Id && <li><strong>Google Analytics</strong>: analytische cookies om te zien hoe bezoekers de website gebruiken.</li>}
+      {metaPixelId && <li><strong>Meta-pixel</strong>: marketingcookies om onze advertenties op Facebook en Instagram te meten.</li>}
+    </ul>
+    <p>
+      Zonder je toestemming worden die diensten niet geladen. Je keuze wordt alleen in je eigen browser bewaard
+      en na zes maanden opnieuw gevraagd. Je kunt ze altijd wijzigen via “Cookie-instellingen” onderaan elke pagina.
+    </p>
+  </>
+) : (
+  <p>
+    Deze website gebruikt geen tracking- of marketingcookies{embeds.length > 0 && ', behalve als je zelf ingesloten inhoud laadt (zie hierboven)'}.
+  </p>
+)}

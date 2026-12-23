@@ -1,0 +1,124 @@
+---
+/**
+ * Cookiebanner. Verschijnt alleen als er in site.config.ts een tracker ingevuld is:
+ * analytics.ga4Id (Google Analytics) en/of analytics.metaPixelId (Meta-pixel).
+ * Niets ingevuld (standaard) = geen banner en geen externe scripts.
+ *
+ * Volgens de cookie-checklist van de Gegevensbeschermingsautoriteit:
+ * - niets van Google of Meta laden vóór toestemming (de scripts worden pas na "Aanvaarden" ingeladen);
+ * - "Weigeren" en "Aanvaarden" op dezelfde laag en even opvallend;
+ * - de keuze is altijd te wijzigen via "Cookie-instellingen" in de footer.
+ * De keuze wordt in de browser bewaard (localStorage, geen cookie) en na 6 maanden opnieuw gevraagd.
+ *
+ * Meta-pixel aan? Voeg https://connect.facebook.net toe aan script-src en
+ * https://www.facebook.com aan img-src en connect-src in public/_headers.
+ */
+import { site } from '../site.config';
+import { needsConsent } from '../lib/consent';
+
+const { ga4Id, metaPixelId } = site.analytics;
+const purposes = [
+  ga4Id && 'analytische cookies om te begrijpen hoe bezoekers de site gebruiken',
+  metaPixelId && 'marketingcookies van Meta om onze advertenties op Facebook en Instagram te meten',
+].filter(Boolean);
+---
+
+{needsConsent && (
+  <>
+    <div class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookietoestemming" hidden>
+      <p>
+        Mogen we {purposes.join(' en ')} gebruiken? Je kunt je keuze altijd wijzigen via “Cookie-instellingen”
+        onderaan de pagina. Meer info in onze <a href="/privacy">privacyverklaring</a>.
+      </p>
+      <div class="cookie-banner__actions">
+        <button type="button" class="btn btn--outline" data-consent="declined">Weigeren</button>
+        <button type="button" class="btn btn--outline" data-consent="accepted">Aanvaarden</button>
+      </div>
+    </div>
+
+    <script is:inline define:vars={{ gaId: ga4Id, pixelId: metaPixelId }}>
+      (function () {
+        var KEY = 'cookie-consent';
+        var MAX_AGE = 1000 * 60 * 60 * 24 * 182; // ± 6 maanden
+
+        function readChoice() {
+          try {
+            var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+            if (saved && (saved.value === 'accepted' || saved.value === 'declined') && Date.now() - saved.date < MAX_AGE) return saved.value;
+          } catch (e) {}
+          return null;
+        }
+
+        // Google Consent Mode v2: standaard alles geweigerd. gtag.js laadt pas na toestemming.
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+
+        var loaded = false;
+        function loadTrackers() {
+          if (loaded) return;
+          loaded = true;
+          if (gaId) {
+            gtag('consent', 'update', { analytics_storage: 'granted' });
+            gtag('js', new Date());
+            gtag('config', gaId);
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+            document.head.appendChild(s);
+          }
+          if (pixelId) {
+            !function (f, b, e, v, n, t, u) {
+              if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+              if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+              t = b.createElement(e); t.async = !0; t.src = v; u = b.getElementsByTagName(e)[0]; u.parentNode.insertBefore(t, u);
+            }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', pixelId);
+            fbq('track', 'PageView');
+          }
+        }
+
+        function revoke() {
+          if (!loaded) return;
+          if (gaId) gtag('consent', 'update', { analytics_storage: 'denied' });
+          if (pixelId && window.fbq) fbq('consent', 'revoke');
+        }
+
+        var choice = readChoice();
+        if (choice === 'accepted') loadTrackers();
+
+        function init() {
+          var banner = document.querySelector('.cookie-banner');
+          if (!banner) return;
+          if (!choice) banner.hidden = false;
+          banner.querySelectorAll('[data-consent]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var value = btn.getAttribute('data-consent');
+              try { localStorage.setItem(KEY, JSON.stringify({ value: value, date: Date.now() })); } catch (e) {}
+              if (value === 'accepted') loadTrackers(); else revoke();
+              banner.hidden = true;
+            });
+          });
+          document.querySelectorAll('[data-cookie-settings]').forEach(function (btn) {
+            btn.addEventListener('click', function () { banner.hidden = false; });
+          });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+      })();
+    </script>
+
+    <style>
+      .cookie-banner {
+        position: fixed; z-index: 90; left: var(--gutter); right: var(--gutter); bottom: var(--gutter);
+        max-width: 560px; margin-inline: auto;
+        display: grid; gap: var(--space-s);
+        padding: var(--space-m);
+        background: var(--color-bg); color: var(--color-text);
+        border: 1px solid var(--color-border); border-radius: var(--radius-l); box-shadow: var(--shadow-m);
+        font-size: var(--text-s);
+      }
+      .cookie-banner[hidden] { display: none; }
+      .cookie-banner__actions { display: flex; gap: var(--space-xs); justify-content: flex-end; flex-wrap: wrap; }
+    </style>
+  </>
+)}
