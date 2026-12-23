@@ -1,0 +1,22 @@
+name: Assets ophalen (tijdelijk)
+on:
+  push:
+    branches: [assets-ophalen]
+permissions:
+  contents: write
+jobs:
+  ophalen:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p oud && cd oud
+          while read -r u; do
+            curl -sS -f -L -o "$(echo "$u" | tr '/' '_')" "https://demoekes.be/wp-content/uploads/$u" || echo "MISLUKT $u" >> mislukt.txt
+            sleep 1
+          done < ../assets.txt
+          ls -la; cat mislukt.txt || true
+      - run: |
+          git config user.name github-actions && git config user.email github-actions@github.com
+          git add oud && git commit -m "Oude bestanden" && git push
