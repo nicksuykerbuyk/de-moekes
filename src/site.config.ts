@@ -8,7 +8,7 @@ export const site = {
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
   previewUrl: 'https://de-moekes.nick-c6f.workers.dev',
   /** Bij de livegang op true zetten: dan test de klikronde het echte domein */
-  live: false,
+  live: true,
   name: 'De Moekes',
   /** Standaard SEO-omschrijving, per pagina te overschrijven */
   description: 'Feestzaal, feestelijke buffetten en koffietafels in Essen. Kom je Bij De Moekes, dan voelt het een beetje als thuiskomen.',
