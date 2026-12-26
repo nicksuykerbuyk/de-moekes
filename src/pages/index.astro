@@ -1,11 +1,17 @@
 ---
+/** Foto's onderaan: src/data/fotos-home.yml (aan te passen via Pages CMS) */
 import { Picture } from 'astro:assets';
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/sections/PageHero.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import { galerij } from '../lib/fotos';
 import bar from '../assets/bar.jpg';
 import gevel from '../assets/gevel.jpg';
 import buffetten from '../assets/kaart-buffetten.jpg';
 import lelie from '../assets/witte-lelie.jpg';
+
+const { titel, fotos } = (await getEntry('fotosHome', 'fotos-home'))!.data;
 
 const kaarten = [
   { titel: 'Feestzaal', href: '/feestzaal-bij-de-moekes/', foto: gevel },
@@ -36,6 +42,15 @@ const kaarten = [
       </ul>
     </div>
   </section>
+
+  {fotos && fotos.length > 0 && (
+    <section class="section section--alt">
+      <div class="container stack">
+        {titel && <h2>{titel}</h2>}
+        <Gallery images={galerij(fotos)} staand />
+      </div>
+    </section>
+  )}
 </BaseLayout>
 
 <style>

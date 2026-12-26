@@ -443,6 +443,38 @@ content:
             description: Laat een lege regel tussen twee alinea's.
             type: text
             required: true
+      - name: fotos-home
+        label: Foto's homepage
+        type: file
+        path: src/data/fotos-home.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: titel
+            label: Titel boven de foto's
+            description: Bijvoorbeeld "Kerst Bij De Moekes". Mag leeg blijven.
+            type: string
+          - name: fotos
+            label: Foto's
+            description: Sleep om de volgorde te veranderen. Verwijder alle foto's om dit blok van de homepage te halen.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{omschrijving}'
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                required: true
+                options:
+                  media: fotos
+              - name: omschrijving
+                label: Wat staat er op de foto?
+                description: Korte omschrijving voor Google en voor wie de foto niet kan zien.
+                type: string
+                required: true
       - name: fotos-feestzaal
         label: Foto's feestzaal
         type: file

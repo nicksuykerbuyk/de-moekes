@@ -61,6 +61,10 @@ export const collections = {
       verhuurcontract: optioneel,
     }),
   }),
+  fotosHome: defineCollection({
+    loader: bestand('fotos-home.yml'),
+    schema: z.object({ titel: optioneel, fotos: z.array(foto).nullish() }),
+  }),
   fotosFeestzaal: defineCollection({
     loader: bestand('fotos-feestzaal.yml'),
     schema: z.object({ albums: z.array(z.object({ titel: tekst, tekst: optioneel, fotos: z.array(foto).min(1) })).nullish() }),

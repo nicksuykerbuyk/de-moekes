@@ -13,6 +13,7 @@ Statische site voor Feestzaal Bij De Moekes, gebouwd op `billie-astro-starter` e
 | Drankenkaart privézaalhuur | `src/data/drankenkaart-prive.yml` | `/feestelijke-buffetten/` |
 | Koffietafels | `src/data/koffietafels.yml` | `/koffietafels/` |
 | Uitleg groepsbuffetten | `src/data/buffet-info.yml` | `/feestelijke-buffetten/` |
+| Foto's homepage | `src/data/fotos-home.yml` | `/` |
 | Foto's feestzaal | `src/data/fotos-feestzaal.yml` | `/feestzaal-bij-de-moekes/` |
 | Foto's buffetten | `src/data/fotos-buffetten.yml` | `/feestelijke-buffetten/` |
 
