@@ -28,9 +28,9 @@ Klopt er iets niet (bv. een lege prijs), dan mislukt de build en blijft de vorig
 
 ## Livegang
 
-- [ ] `live: true` in `src/site.config.ts` en `noindex` weg in `src/pages/index.astro`
-- [ ] Domein koppelen aan de Worker; mailrecords (Microsoft 365) ongemoeid laten
-- [ ] Always Use HTTPS en Cloudflare Web Analytics aan
+- [x] `live: true` in `src/site.config.ts` en `noindex` weg in `src/pages/index.astro`
+- [x] Domein koppelen aan de Worker; mailrecords (Microsoft 365) ongemoeid laten
+- [x] Always Use HTTPS en Cloudflare Web Analytics aan
 
 ## Lokaal
 
